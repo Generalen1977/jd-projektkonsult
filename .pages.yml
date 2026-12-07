@@ -1,0 +1,31 @@
+media:
+  - name: project_images
+    label: Projektbilder
+    input: images/projects
+    output: /images/projects
+
+content:
+  - name: projects
+    label: Projekt
+    type: file
+    path: content/projects.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Projektnamn
+        type: string
+
+      - name: year
+        label: År
+        type: string
+
+      - name: text
+        label: Beskrivning
+        type: text
+
+      - name: image
+        label: Projektbild
+        type: image
+        options:
+          media: project_images
