@@ -21,5 +21,17 @@
       "Lokalanpassning"
     ],
     "image": "/images/projects/lokalanpassning.jpg"
+  },
+  {
+    "title": "FFU, kalkyl och upphandling",
+    "year": "2026",
+    "role": "FFU / Kalkyl / Upphandling",
+    "text": "Framtagning av förfrågningsunderlag, tekniska beskrivningar och AF-delar samt stöd vid kalkyl, anbud och upphandling.",
+    "tags": [
+      "FFU",
+      "Kalkyl",
+      "Upphandling"
+    ],
+    "image": "/images/projects/ffu-kalkyl-upphandling.jpg"
   }
 ]
