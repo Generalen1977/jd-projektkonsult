@@ -231,6 +231,7 @@
                         <div class="hero-buttons">
 
                             <a
+                                id="consultant-profile-link"
                                 href="files/Konsultprofil_Johan_Davidsson_v2.pdf"
                                 class="btn btn-primary"
                                 target="_blank"
@@ -240,6 +241,7 @@
                             </a>
 
                             <a
+                                id="cv-link"
                                 href="files/Johan_Davidsson_2026_CV.pdf"
                                 class="btn btn-secondary"
                                 target="_blank"
@@ -372,8 +374,7 @@
             </div>
 
 
-            <!-- CMS-projekt visas här.
-                 Om inga projekt finns visas den vanliga texten ovan. -->
+            <!-- CMS-PROJEKT -->
             <div class="container" id="projects-list" hidden></div>
 
         </section>
@@ -560,8 +561,56 @@
             } catch (error) {
 
                 /*
-                    Om CMS-filen inte går att läsa
-                    visas den vanliga projektdelen som vanligt.
+                    Om projektfilen inte kan läsas
+                    visas ordinarie projektdel.
+                */
+
+            }
+
+        })();
+
+    </script>
+
+
+    <!-- CMS-LOADER FÖR CV & KONSULTPROFIL -->
+    <script>
+
+        (async function () {
+
+            const cvLink = document.getElementById("cv-link");
+            const consultantProfileLink =
+                document.getElementById("consultant-profile-link");
+
+            try {
+
+                const response = await fetch("./content/documents.json", {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) return;
+
+                const documents = await response.json();
+
+
+                if (documents.cv && cvLink) {
+                    cvLink.href = documents.cv;
+                }
+
+
+                if (
+                    documents.consultantProfile &&
+                    consultantProfileLink
+                ) {
+                    consultantProfileLink.href =
+                        documents.consultantProfile;
+                }
+
+
+            } catch (error) {
+
+                /*
+                    Om documents.json inte kan läsas
+                    ligger nuvarande PDF-länkar kvar som reserv.
                 */
 
             }
