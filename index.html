@@ -13,6 +13,7 @@
     >
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="projects.css">
 </head>
 
 <body>
@@ -277,7 +278,6 @@
 
                 <div class="services">
 
-                    <!-- 01 -->
                     <article class="service-card">
 
                         <span>01</span>
@@ -295,7 +295,6 @@
                     </article>
 
 
-                    <!-- 02 -->
                     <article class="service-card">
 
                         <span>02</span>
@@ -313,7 +312,6 @@
                     </article>
 
 
-                    <!-- 03 -->
                     <article class="service-card">
 
                         <span>03</span>
@@ -337,45 +335,75 @@
         </section>
 
 
-        <!-- ERFARENHET / PROJEKT -->
-        <section id="projekt" class="section experience">
+        <!-- PROJEKTREFERENSER -->
+        <section id="projekt" class="section project-references">
 
-            <div class="container experience-grid">
+            <div class="container">
 
-                <div>
+                <div class="project-references-heading">
 
                     <p class="section-label">
-                        ERFARENHET
+                        PROJEKTREFERENSER
                     </p>
 
                     <h2>
-                        Bygg och infrastruktur där genomförandet står i centrum.
+                        Utvalda uppdrag
                     </h2>
+
+                    <p class="project-references-lead">
+                        Ett urval av uppdrag och referenser inom bygg,
+                        anläggning och infrastruktur.
+                    </p>
 
                 </div>
 
 
-                <div class="experience-text" id="project-intro">
+                <div
+                    id="projects-list"
+                    class="project-cards"
+                    hidden
+                ></div>
+
+
+                <div
+                    id="project-fallback"
+                    class="project-fallback"
+                >
 
                     <p>
-                        JD Projektkonsult arbetar i projekt där samordning,
-                        produktion, säkerhet, ekonomi och tekniska krav
-                        behöver fungera tillsammans.
+                        JD Projektkonsult arbetar med projektledning,
+                        byggledning, entreprenadstöd, kalkyl och tekniska
+                        underlag inom bygg, anläggning och infrastruktur.
                     </p>
 
-                    <p>
-                        Uppdragen kan omfatta hela projektets olika skeden –
-                        från tidig planering till produktion,
-                        byggledning och färdigställande.
-                    </p>
+                </div>
+
+
+                <div class="project-more">
+
+                    <div>
+
+                        <h3>
+                            Fler projekt och referenser
+                        </h3>
+
+                        <p>
+                            Kontakta oss för att få veta mer om relevanta
+                            uppdrag och erfarenheter.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="#kontakt"
+                        class="btn btn-primary"
+                    >
+                        Kontakta oss&nbsp;&nbsp;→
+                    </a>
 
                 </div>
 
             </div>
-
-
-            <!-- CMS-PROJEKT -->
-            <div class="container" id="projects-list" hidden></div>
 
         </section>
 
@@ -461,108 +489,268 @@
 
         (async function () {
 
-            const projectList = document.getElementById("projects-list");
-            const projectIntro = document.getElementById("project-intro");
+            const projectList =
+                document.getElementById("projects-list");
 
-            if (!projectList) return;
+            const projectFallback =
+                document.getElementById("project-fallback");
+
+            if (!projectList) {
+                return;
+            }
+
 
             try {
 
-                const response = await fetch("./content/projects.json", {
-                    cache: "no-store"
-                });
+                const response =
+                    await fetch(
+                        "./content/projects.json",
+                        {
+                            cache: "no-store"
+                        }
+                    );
 
-                if (!response.ok) return;
 
-                const data = await response.json();
-
-                const projects = Array.isArray(data)
-                    ? data
-                    : data.projects;
-
-                if (!Array.isArray(projects) || projects.length === 0) {
+                if (!response.ok) {
                     return;
                 }
+
+
+                const data =
+                    await response.json();
+
+
+                const projects =
+                    Array.isArray(data)
+                        ? data
+                        : data.projects;
+
+
+                if (
+                    !Array.isArray(projects) ||
+                    projects.length === 0
+                ) {
+                    return;
+                }
+
 
                 projectList.replaceChildren();
 
 
-                projects.forEach((project) => {
+                projects.forEach(
+                    (project, index) => {
 
-                    const article = document.createElement("article");
-                    article.className = "cms-project";
+                        const article =
+                            document.createElement(
+                                "article"
+                            );
 
 
-                    if (project.image) {
+                        article.className =
+                            index === 0
+                                ? "project-card project-card-featured"
+                                : "project-card project-card-small";
 
-                        const image = document.createElement("img");
 
-                        image.src = project.image;
-                        image.alt = project.title || "Projektbild";
-                        image.loading = "lazy";
+                        if (project.image) {
 
-                        article.appendChild(image);
+                            const imageWrap =
+                                document.createElement(
+                                    "div"
+                                );
+
+                            imageWrap.className =
+                                "project-card-image";
+
+
+                            const image =
+                                document.createElement(
+                                    "img"
+                                );
+
+                            image.src =
+                                project.image;
+
+                            image.alt =
+                                project.title ||
+                                "Projektbild";
+
+                            image.loading =
+                                "lazy";
+
+
+                            imageWrap.appendChild(
+                                image
+                            );
+
+                            article.appendChild(
+                                imageWrap
+                            );
+                        }
+
+
+                        const content =
+                            document.createElement(
+                                "div"
+                            );
+
+                        content.className =
+                            "project-card-content";
+
+
+                        if (project.title) {
+
+                            const title =
+                                document.createElement(
+                                    "h3"
+                                );
+
+                            title.textContent =
+                                project.title;
+
+                            content.appendChild(
+                                title
+                            );
+                        }
+
+
+                        if (project.role) {
+
+                            const role =
+                                document.createElement(
+                                    "p"
+                                );
+
+                            role.className =
+                                "project-role";
+
+                            role.textContent =
+                                project.role;
+
+                            content.appendChild(
+                                role
+                            );
+                        }
+
+
+                        if (project.text) {
+
+                            const text =
+                                document.createElement(
+                                    "p"
+                                );
+
+                            text.className =
+                                "project-description";
+
+                            text.textContent =
+                                project.text;
+
+                            content.appendChild(
+                                text
+                            );
+                        }
+
+
+                        if (
+                            Array.isArray(
+                                project.tags
+                            ) &&
+                            project.tags.length
+                        ) {
+
+                            const tags =
+                                document.createElement(
+                                    "div"
+                                );
+
+                            tags.className =
+                                "project-tags";
+
+
+                            project.tags.forEach(
+                                (tagText) => {
+
+                                    if (!tagText) {
+                                        return;
+                                    }
+
+
+                                    const tag =
+                                        document.createElement(
+                                            "span"
+                                        );
+
+                                    tag.textContent =
+                                        tagText;
+
+                                    tags.appendChild(
+                                        tag
+                                    );
+                                }
+                            );
+
+
+                            content.appendChild(
+                                tags
+                            );
+                        }
+
+
+                        const link =
+                            document.createElement(
+                                "a"
+                            );
+
+                        link.href =
+                            "#kontakt";
+
+
+                        link.className =
+                            index === 0
+                                ? "project-link project-link-featured"
+                                : "project-link";
+
+
+                        link.innerHTML =
+                            index === 0
+                                ? "Visa referens <span>→</span>"
+                                : "Läs mer <span>→</span>";
+
+
+                        content.appendChild(
+                            link
+                        );
+
+
+                        article.appendChild(
+                            content
+                        );
+
+
+                        projectList.appendChild(
+                            article
+                        );
 
                     }
+                );
 
 
-                    const content = document.createElement("div");
-                    content.className = "cms-project-content";
-
-
-                    if (project.year) {
-
-                        const year = document.createElement("p");
-
-                        year.className = "section-label";
-                        year.textContent = project.year;
-
-                        content.appendChild(year);
-
-                    }
-
-
-                    if (project.title) {
-
-                        const title = document.createElement("h3");
-
-                        title.textContent = project.title;
-
-                        content.appendChild(title);
-
-                    }
-
-
-                    if (project.text) {
-
-                        const text = document.createElement("p");
-
-                        text.textContent = project.text;
-
-                        content.appendChild(text);
-
-                    }
-
-
-                    article.appendChild(content);
-
-                    projectList.appendChild(article);
-
-                });
-
-
-                if (projectIntro) {
-                    projectIntro.hidden = true;
+                if (projectFallback) {
+                    projectFallback.hidden =
+                        true;
                 }
 
-                projectList.hidden = false;
+
+                projectList.hidden =
+                    false;
 
 
             } catch (error) {
 
                 /*
-                    Om projektfilen inte kan läsas
-                    visas ordinarie projektdel.
+                    Om projects.json inte kan läsas
+                    visas reservtexten.
                 */
 
             }
@@ -577,23 +765,44 @@
 
         (async function () {
 
-            const cvLink = document.getElementById("cv-link");
+            const cvLink =
+                document.getElementById(
+                    "cv-link"
+                );
+
             const consultantProfileLink =
-                document.getElementById("consultant-profile-link");
+                document.getElementById(
+                    "consultant-profile-link"
+                );
+
 
             try {
 
-                const response = await fetch("./content/documents.json", {
-                    cache: "no-store"
-                });
+                const response =
+                    await fetch(
+                        "./content/documents.json",
+                        {
+                            cache: "no-store"
+                        }
+                    );
 
-                if (!response.ok) return;
 
-                const documents = await response.json();
+                if (!response.ok) {
+                    return;
+                }
 
 
-                if (documents.cv && cvLink) {
-                    cvLink.href = documents.cv;
+                const documents =
+                    await response.json();
+
+
+                if (
+                    documents.cv &&
+                    cvLink
+                ) {
+
+                    cvLink.href =
+                        documents.cv;
                 }
 
 
@@ -601,6 +810,7 @@
                     documents.consultantProfile &&
                     consultantProfileLink
                 ) {
+
                     consultantProfileLink.href =
                         documents.consultantProfile;
                 }
@@ -609,8 +819,8 @@
             } catch (error) {
 
                 /*
-                    Om documents.json inte kan läsas
-                    ligger nuvarande PDF-länkar kvar som reserv.
+                    Reservlänkarna till nuvarande
+                    PDF-filer ligger kvar.
                 */
 
             }
