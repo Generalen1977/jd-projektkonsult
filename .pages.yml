@@ -26,9 +26,18 @@ content:
         label: År
         type: string
 
+      - name: role
+        label: Roll / inriktning
+        type: string
+
       - name: text
         label: Beskrivning
         type: text
+
+      - name: tags
+        label: Etiketter
+        type: string
+        list: true
 
       - name: image
         label: Projektbild
