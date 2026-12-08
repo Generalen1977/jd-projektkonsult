@@ -35,3 +35,23 @@ content:
         type: image
         options:
           media: project_images
+
+  - name: documents
+    label: CV & konsultprofil
+    type: file
+    path: content/documents.json
+    format: json
+    fields:
+      - name: cv
+        label: Aktuellt CV
+        type: file
+        options:
+          media: documents
+          extensions: [pdf]
+
+      - name: consultantProfile
+        label: Aktuell konsultprofil
+        type: file
+        options:
+          media: documents
+          extensions: [pdf]
