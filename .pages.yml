@@ -4,6 +4,12 @@ media:
     input: images/projects
     output: /images/projects
 
+  - name: documents
+    label: Dokument
+    input: files
+    output: /files
+    extensions: [pdf]
+
 content:
   - name: projects
     label: Projekt
