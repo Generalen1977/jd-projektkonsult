@@ -27,7 +27,19 @@
                 <span>PROJEKTKONSULT</span>
             </a>
 
-            <nav class="menu">
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Öppna meny"
+                aria-expanded="false"
+                aria-controls="main-menu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="main-menu" class="menu">
                 <a href="#start">Hem</a>
                 <a href="#om">Om oss</a>
                 <a href="#tjanster">Tjänster</a>
@@ -93,7 +105,6 @@
                     <i></i>
                 </div>
 
-
                 <article class="jd-strip-service">
 
                     <div class="jd-strip-icon">
@@ -114,7 +125,6 @@
                     </div>
 
                 </article>
-
 
                 <article class="jd-strip-service">
 
@@ -137,7 +147,6 @@
 
                 </article>
 
-
                 <article class="jd-strip-service">
 
                     <div class="jd-strip-icon">
@@ -158,7 +167,6 @@
                     </div>
 
                 </article>
-
 
                 <div class="jd-strip-more">
 
@@ -194,7 +202,6 @@
 
                 </div>
 
-
                 <div class="about-content">
 
                     <p class="about-intro">
@@ -216,7 +223,7 @@
                     </p>
 
 
-                    <!-- KONSULTPROFIL & CV -->
+                    <!-- KONSULTPROFIL, CV & LINKEDIN -->
                     <div style="margin-top: 42px;">
 
                         <p class="section-label">
@@ -225,8 +232,8 @@
 
                         <p>
                             För en mer detaljerad presentation av erfarenhet,
-                            kompetens och tidigare uppdrag finns konsultprofil
-                            och fullständigt CV tillgängliga nedan.
+                            kompetens och tidigare uppdrag finns konsultprofil,
+                            fullständigt CV och LinkedIn-profil tillgängliga nedan.
                         </p>
 
                         <div class="hero-buttons">
@@ -249,6 +256,15 @@
                                 rel="noopener"
                             >
                                 Ladda ner CV
+                            </a>
+
+                            <a
+                                href="https://www.linkedin.com/in/johan-davidsson-92455919a/"
+                                class="btn btn-secondary"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                LinkedIn
                             </a>
 
                         </div>
@@ -275,7 +291,6 @@
                     Kompetens genom hela projektet.
                 </h2>
 
-
                 <div class="services">
 
                     <article class="service-card">
@@ -294,7 +309,6 @@
 
                     </article>
 
-
                     <article class="service-card">
 
                         <span>02</span>
@@ -310,7 +324,6 @@
                         </p>
 
                     </article>
-
 
                     <article class="service-card">
 
@@ -357,13 +370,11 @@
 
                 </div>
 
-
                 <div
                     id="projects-list"
                     class="project-cards"
                     hidden
                 ></div>
-
 
                 <div
                     id="project-fallback"
@@ -377,7 +388,6 @@
                     </p>
 
                 </div>
-
 
                 <div class="project-more">
 
@@ -424,7 +434,6 @@
                     </h2>
 
                 </div>
-
 
                 <div class="contact-info">
 
@@ -499,7 +508,6 @@
                 return;
             }
 
-
             try {
 
                 const response =
@@ -510,21 +518,17 @@
                         }
                     );
 
-
                 if (!response.ok) {
                     return;
                 }
 
-
                 const data =
                     await response.json();
-
 
                 const projects =
                     Array.isArray(data)
                         ? data
                         : data.projects;
-
 
                 if (
                     !Array.isArray(projects) ||
@@ -533,9 +537,7 @@
                     return;
                 }
 
-
                 projectList.replaceChildren();
-
 
                 projects.forEach(
                     (project, index) => {
@@ -545,12 +547,10 @@
                                 "article"
                             );
 
-
                         article.className =
                             index === 0
                                 ? "project-card project-card-featured"
                                 : "project-card project-card-small";
-
 
                         if (project.image) {
 
@@ -561,7 +561,6 @@
 
                             imageWrap.className =
                                 "project-card-image";
-
 
                             const image =
                                 document.createElement(
@@ -578,7 +577,6 @@
                             image.loading =
                                 "lazy";
 
-
                             imageWrap.appendChild(
                                 image
                             );
@@ -588,7 +586,6 @@
                             );
                         }
 
-
                         const content =
                             document.createElement(
                                 "div"
@@ -596,7 +593,6 @@
 
                         content.className =
                             "project-card-content";
-
 
                         if (project.title) {
 
@@ -612,7 +608,6 @@
                                 title
                             );
                         }
-
 
                         if (project.role) {
 
@@ -632,7 +627,6 @@
                             );
                         }
 
-
                         if (project.text) {
 
                             const text =
@@ -651,7 +645,6 @@
                             );
                         }
 
-
                         if (
                             Array.isArray(
                                 project.tags
@@ -667,14 +660,12 @@
                             tags.className =
                                 "project-tags";
 
-
                             project.tags.forEach(
                                 (tagText) => {
 
                                     if (!tagText) {
                                         return;
                                     }
-
 
                                     const tag =
                                         document.createElement(
@@ -690,12 +681,10 @@
                                 }
                             );
 
-
                             content.appendChild(
                                 tags
                             );
                         }
-
 
                         const link =
                             document.createElement(
@@ -705,28 +694,23 @@
                         link.href =
                             "#kontakt";
 
-
                         link.className =
                             index === 0
                                 ? "project-link project-link-featured"
                                 : "project-link";
-
 
                         link.innerHTML =
                             index === 0
                                 ? "Visa referens <span>→</span>"
                                 : "Läs mer <span>→</span>";
 
-
                         content.appendChild(
                             link
                         );
 
-
                         article.appendChild(
                             content
                         );
-
 
                         projectList.appendChild(
                             article
@@ -735,16 +719,13 @@
                     }
                 );
 
-
                 if (projectFallback) {
                     projectFallback.hidden =
                         true;
                 }
 
-
                 projectList.hidden =
                     false;
-
 
             } catch (error) {
 
@@ -775,7 +756,6 @@
                     "consultant-profile-link"
                 );
 
-
             try {
 
                 const response =
@@ -786,15 +766,12 @@
                         }
                     );
 
-
                 if (!response.ok) {
                     return;
                 }
 
-
                 const documents =
                     await response.json();
-
 
                 if (
                     documents.cv &&
@@ -805,7 +782,6 @@
                         documents.cv;
                 }
 
-
                 if (
                     documents.consultantProfile &&
                     consultantProfileLink
@@ -815,7 +791,6 @@
                         documents.consultantProfile;
                 }
 
-
             } catch (error) {
 
                 /*
@@ -824,6 +799,80 @@
                 */
 
             }
+
+        })();
+
+    </script>
+
+
+    <!-- MOBILMENY -->
+    <script>
+
+        (function () {
+
+            const header =
+                document.querySelector(".header");
+
+            const toggle =
+                document.querySelector(".menu-toggle");
+
+            const menu =
+                document.getElementById("main-menu");
+
+            if (!header || !toggle || !menu) {
+                return;
+            }
+
+            toggle.addEventListener(
+                "click",
+                function () {
+
+                    const isOpen =
+                        header.classList.toggle(
+                            "menu-open"
+                        );
+
+                    toggle.setAttribute(
+                        "aria-expanded",
+                        String(isOpen)
+                    );
+
+                    toggle.setAttribute(
+                        "aria-label",
+                        isOpen
+                            ? "Stäng meny"
+                            : "Öppna meny"
+                    );
+
+                }
+            );
+
+            menu.querySelectorAll("a").forEach(
+                function (link) {
+
+                    link.addEventListener(
+                        "click",
+                        function () {
+
+                            header.classList.remove(
+                                "menu-open"
+                            );
+
+                            toggle.setAttribute(
+                                "aria-expanded",
+                                "false"
+                            );
+
+                            toggle.setAttribute(
+                                "aria-label",
+                                "Öppna meny"
+                            );
+
+                        }
+                    );
+
+                }
+            );
 
         })();
 
