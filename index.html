@@ -552,6 +552,7 @@
                                 ? "project-card project-card-featured"
                                 : "project-card project-card-small";
 
+
                         if (project.image) {
 
                             const imageWrap =
@@ -586,6 +587,7 @@
                             );
                         }
 
+
                         const content =
                             document.createElement(
                                 "div"
@@ -593,6 +595,7 @@
 
                         content.className =
                             "project-card-content";
+
 
                         if (project.title) {
 
@@ -608,6 +611,7 @@
                                 title
                             );
                         }
+
 
                         if (project.role) {
 
@@ -627,6 +631,7 @@
                             );
                         }
 
+
                         if (project.text) {
 
                             const text =
@@ -645,10 +650,9 @@
                             );
                         }
 
+
                         if (
-                            Array.isArray(
-                                project.tags
-                            ) &&
+                            Array.isArray(project.tags) &&
                             project.tags.length
                         ) {
 
@@ -686,23 +690,48 @@
                             );
                         }
 
+
                         const link =
                             document.createElement(
                                 "a"
                             );
 
-                        link.href =
-                            "#kontakt";
 
-                        link.className =
-                            index === 0
-                                ? "project-link project-link-featured"
-                                : "project-link";
+                        const isReliningReference =
+                            project.title &&
+                            project.title
+                                .toLowerCase()
+                                .includes("ffu");
 
-                        link.innerHTML =
-                            index === 0
-                                ? "Visa referens <span>→</span>"
-                                : "Läs mer <span>→</span>";
+
+                        if (isReliningReference) {
+
+                            link.href =
+                                "referens-relining.html";
+
+                            link.className =
+                                "project-link project-link-featured";
+
+                            link.innerHTML =
+                                "Visa referens <span>→</span>";
+
+                        } else {
+
+                            link.href =
+                                "#kontakt";
+
+                            link.className =
+                                index === 0
+                                    ? "project-link project-link-featured"
+                                    : "project-link";
+
+                            link.innerHTML =
+                                index === 0
+                                    ? "Visa referens <span>→</span>"
+                                    : "Läs mer <span>→</span>";
+
+                        }
+
 
                         content.appendChild(
                             link
